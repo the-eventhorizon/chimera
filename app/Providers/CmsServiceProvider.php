@@ -32,7 +32,7 @@ class CmsServiceProvider extends ServiceProvider
     private function passDataToViews(): void
     {
         $settings = Setting::all();
-        $parents = Page::whereNull('parent_id')->with('children')->get();
+        $parents = Page::whereNull('parent_id')->with(['children', 'elements'])->get();
         View::share([
             'settings' => $settings,
             'parents' => $parents,

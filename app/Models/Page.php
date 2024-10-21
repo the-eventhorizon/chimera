@@ -20,8 +20,6 @@ class Page extends Model
         return 'slug';
     }
 
-
-
     public function parent(): BelongsTo
     {
         return $this->belongsTo(Page::class, 'parent_id');

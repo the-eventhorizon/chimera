@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('type');
+            $table->unsignedBigInteger('order')->default(0);
             $table->foreignId('page_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
