@@ -15,6 +15,13 @@ class Page extends Model
 
     protected $fillable = ['title', 'slug', 'parent_id'];
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+
+
     public function parent(): BelongsTo
     {
         return $this->belongsTo(Page::class, 'parent_id');
@@ -23,5 +30,10 @@ class Page extends Model
     public function children(): HasMany
     {
         return $this->hasMany(Page::class, 'parent_id');
+    }
+
+    public function elements(): HasMany
+    {
+        return $this->hasMany(Element::class);
     }
 }

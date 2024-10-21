@@ -55,7 +55,7 @@ class PageController extends Controller
      */
     public function show(Page $page)
     {
-        //
+        return view('pages.show', ['page' => $page]);
     }
 
     /**
