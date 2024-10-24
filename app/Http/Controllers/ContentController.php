@@ -15,7 +15,7 @@ class ContentController extends Controller
     public function store(Request $request, Element $element)
     {
         $attributes = $request->validate([
-            'content' => 'required|string'
+            'content' => 'required'
         ]);
 
         $content = Content::create($attributes);
