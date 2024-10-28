@@ -8,6 +8,10 @@ use Illuminate\Http\Request;
 
 class ElementController extends Controller
 {
+    public function create(Page $page)
+    {
+        return view('elements.create', ['page' => $page]);
+    }
 
     /**
      * Store a newly created resource in storage.

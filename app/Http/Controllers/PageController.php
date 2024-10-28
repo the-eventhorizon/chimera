@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Page;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class PageController extends Controller
 {
@@ -38,7 +39,7 @@ class PageController extends Controller
         $page = Page::create(
             [
             'title' => $attributes['title'],
-            'slug' => str_replace(' ', '-', strtolower($attributes['title']))
+            'slug' => Str::replace(' ', '-', Str::lower($attributes['title']))
             ]);
 
         if ($request->has('parent')) {
@@ -63,7 +64,7 @@ class PageController extends Controller
      */
     public function edit(Page $page)
     {
-        //
+        return view('pages.edit', ['page' => $page]);
     }
 
     /**

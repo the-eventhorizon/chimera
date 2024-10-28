@@ -17,14 +17,16 @@
             <select name="parent" id="parent" class="form-select rounded-md shadow-sm mt-1 block w-full">
                 <option value="">root</option>
                 @php
-                    function renderPageOptions($pages, $prefix = ''): void {
-                        foreach ($pages as $page) {
-                            echo "<option value=\"{$page->id}\">{$prefix}{$page->title}</option>";
-                            renderPageOptions($page->children, $prefix . '-- ');
+                    function renderPageOptions($parents, $prefix = ''): void {
+                        foreach ($parents as $page) {
+                            echo "<option value=\"{$page->id}\">{$prefix} {$page->title}</option>";
+                            if ($page->children) {
+                            renderPageOptions($page->children, $prefix . '--');
                         }
                     }
-                    renderPageOptions($pages);
+                }
                 @endphp
+                @php renderPageOptions($parents) @endphp
             </select>
         </div>
         <div class="mb-4">

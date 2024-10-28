@@ -2,7 +2,5 @@
     <x-slot:title>
         | {{ $page->title }}
     </x-slot>
-    <div class="prose dark:prose-dark">
-
-    </div>
+    <a href="{{ route('pages.edit', ['page' => $page]) }}">Edit</a>
 </x-layouts.app>

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\ElementController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
@@ -22,6 +24,29 @@ Route::middleware('auth')->group(function () {
     Route::get('/pages/create', [PageController::class, 'create'])->name('pages.create');
     Route::post('/pages', [PageController::class, 'store'])->name('pages.store');
     Route::get('/pages/{page}', [PageController::class, 'show'])->name('pages.show');
+    Route::get('/pages/{page}/edit', [PageController::class, 'edit'])->name('pages.edit');
+    Route::put('/pages/{page}', [PageController::class, 'update'])->name('pages.update');
+    Route::delete('/pages/{page}', [PageController::class, 'destroy'])->name('pages.destroy');
+
+    Route::get('/pages/{page}/elements/create', [ElementController::class, 'create'])->name('elements.create');
+    Route::post('/pages/{page}/elements', [ElementController::class, 'store'])->name('elements.store');
+    Route::get('/pages/{page}/{element}/edit', [ElementController::class, 'edit'])->name('elements.edit');
+    Route::put('/pages/{page}/{element}', [ElementController::class, 'update'])->name('elements.update');
+    Route::delete('/page/{page}/{element}', [ElementController::class, 'destroy'])->name('elements.destroy');
+
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
+    Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
+    Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+
+    Route::get('/media', [HomeController::class, 'media'])->name('media');
+    Route::get('/logs', [HomeController::class, 'logs'])->name('logs');
+    Route::get('/activity', [HomeController::class, 'activity'])->name('activity');
+    Route::get('/reports', [HomeController::class, 'reports'])->name('reports');
+    Route::get('/help', [HomeController::class, 'help'])->name('help');
     Route::get('/dashboard', [HomeController::class, 'dashboard'])->name('dashboard');
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
