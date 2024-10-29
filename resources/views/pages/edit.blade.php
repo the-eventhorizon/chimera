@@ -2,7 +2,7 @@
     <x-slot:title>
         | Edit Page
     </x-slot>
-    <form action="{{ route('pages.update', ['page' => $page->id]) }}" method="POST">
+    <form action="{{ route('pages.update', ['page' => $page]) }}" method="POST">
         @csrf
         @method('PUT')
         <div class="mb-4">
@@ -34,12 +34,16 @@
 
         </div>
         <div class="mb-4">
-            <x-button-redshift-light-outline type="button" id="add-element-button">
+            <x-buttons.redshift-light-outline type="button" id="add-element-button">
+                <x-svgs.solid.general.circle-plus class="h-5 w-5 mr-2"/>
                 Add Element
-            </x-button-redshift-light-outline>
+            </x-buttons.redshift-light-outline>
         </div>
         <div class="mb-4">
-            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">Update</button>
+            <x-buttons.redshift-outline type="submit">
+                <x-svgs.solid.general.floppy-disk-alt class="h-5 w-5 mr-2"/>
+                Update
+            </x-buttons.redshift-outline>
         </div>
     </form>
     <script>
@@ -47,80 +51,74 @@
         const newElements = document.getElementById('new-elements');
         let elementCount = 0;
         addElementButton.addEventListener('click', () => {
-            const newElement = document.createElement('div');
-            newElement.id = `element-${elementCount}`;
-            newElement.innerHTML = `
-                <div class="mb-4">
-                    <label for="elements-${elementCount}-name-" class="block text sm font-medium text-redshift-200">Name</label>
-                    <input type="text" name="elements-name[${elementCount}]" id="elements-${elementCount}-name" class="form-input rounded-md shadow-sm mt-1 block w-full"/>
-                </div>
-                <div class="mb-4">
-                    <label for="elements-${elementCount}-type" class="block text sm font-medium text-redshift-200">Type</label>
-                    <select name="elements-type[${elementCount}]" id="elements-${elementCount}-type" class="form-select rounded-md shadow-sm mt-1 block w-full">
-                        <option value="select">Select a type</option>
-                        <option value="wysiwyg">WYSIWYG</option>
-                        <option value="plain-text">Plain Text</option>
-                        <option value="heading">Heading</option>
-                        <option value="image">Image</option>
-                        <option value="list">List</option>
-                        <option value="table">Table</option>
-                    </select>
-                </div>
-                <div class="mb-4 hidden disabled" id="elements-${elementCount}-type-wysiwyg" data-id="wysiwyg">
-                    <label for="elements-${elementCount}-content" class="block text-sm font-medium text-redshift-200">Content</label>
-                    <textarea name="elements-content[${elementCount}]" id="elements-${elementCount}-content" class="form-input rounded-md shadow-sm mt-1 block w-full"></textarea>
-                </div>
-                <div class="mb-4 hidden disabled" id="elements-${elementCount}-type-plain-text" data-id="plain-text">
-                    <label for="elements[${elementCount}][content]" class="block text-sm font-medium text-redshift-200">Content</label>
-                    <textarea name="elements-content[${elementCount}]" id="elements-${elementCount}-content" class="form-input rounded-md shadow-sm mt-1 block w-full"></textarea>
-                </div>
-                <div class="mb-4 hidden disabled" id="elements-${elementCount}-type-heading" data-id="heading">
-                    <label for="elements[${elementCount}][content]" class="block text-sm font-medium text-redshift-200">Content</label>
-                    <input type="text" name="elements-content[${elementCount}]" id="elements-${elementCount}-content" class="form-input rounded-md shadow-sm mt-1 block w-full"/>
-                </div>
-                <div class="mb-4 hidden disabled" id="elements-${elementCount}-type-image" data-id="image">
-                    <label for="elements[${elementCount}][content]" class="block text-sm font-medium text-redshift-200">Content</label>
-                    <input type="file" name="elements-content[${elementCount}]" id="elements-${elementCount}-content" class="form-input rounded-md shadow-sm mt-1 block w-full"/>
-                </div>
-                <div class="mb-4 hidden disabled" id="elements-${elementCount}-type-list" data-id="list">
-                    <label for="elements[${elementCount}][content]" class="block text-sm font-medium text-redshift-200">Content</label>
-                    <textarea name="elements-content[${elementCount}]" id="elements-${elementCount}-content" class="form-input rounded-md shadow-sm mt-1 block w-full"></textarea>
-                </div>
-                <div class="mb-4 hidden disabled" id="elements-${elementCount}-type-table" data-id="table">
-                    <label for="elements[${elementCount}][content]" class="block text-sm font-medium text-redshift-200">Content</label>
-                    <textarea name="elements-content[${elementCount}]" id="elements-${elementCount}-content" class="form-input rounded-md shadow-sm mt-1 block w-full"></textarea>
-                </div>
-                <div class="mb-4">
-                    <x-button-redshift-outline type="button" class="remove-element-button">
-                        Remove Element
-                    </x-button-redshift-outline>
-                </div>
-            `;
-            newElements.appendChild(newElement);
-            elementCount++;
 
-            newElement.querySelector('.remove-element-button').addEventListener('click', () => {
-                newElement.remove();
-            });
+            fetch(`/new-element?elementCount=${elementCount}`)
+                .then(response => response.text())
+                .then(html => {
+                    const newElement = document.createElement('div');
+                    newElement.classList.add('grid', 'grid-cols-12', 'gap-x-8');
+                    newElement.setAttribute('data-order', elementCount.toString());
+                    newElement.id = `element-${elementCount}`;
+                    newElement.innerHTML = html;
+                    newElements.appendChild(newElement);
+                    elementCount++;
 
-            newElement.querySelector(`select`).addEventListener('change', function() {
-                const selectedType = this.value;
-                //read values of select options and store them in an array
-                const options = []
-                for (let i = 1; i < this.options.length; i++) {
-                    options.push(this.options[i].value);
-                }
-                // loop through the options and show the selected option and hide the rest
-                options.forEach(type => {
-                    const element = newElement.querySelector('[data-id="'+type+'"]');
-                    if (type === selectedType) {
-                        element.classList.remove('hidden', 'disabled');
-                    } else {
-                        element.classList.add('hidden', 'disabled');
-                    }
+                    newElement.querySelector('.remove-element-button').addEventListener('click', () => {
+                        newElement.remove();
+                    });
+
+                    const select = newElement.querySelector(`select`);
+                    select.addEventListener('change', () => {
+                        const selectedType = select.value;
+                        const options = [];
+                        for (let i = 1; i < select.options.length; i++) {
+                            options.push(select.options[i].value);
+                        }
+                        options.forEach(type => {
+                            const element = newElement.querySelector(`[data-type="${type}"]`);
+                            if (type === selectedType) {
+                                element.classList.remove('hidden');
+                                element.querySelector('.form-input').removeAttribute('disabled');
+                            } else {
+                                element.classList.add('hidden');
+                                element.querySelector('.form-input').setAttribute('disabled', 'disabled');
+                            }
+                        });
+                    });
+                    newElement.querySelector('#order-up').addEventListener('click', () => {
+                        const prevElement = newElement.previousElementSibling;
+                        if (prevElement) {
+                            newElements.insertBefore(newElement, prevElement);
+                            updateElementOrder();
+                        }
+                    });
+
+                    newElement.querySelector('#order-down').addEventListener('click', () => {
+                        const nextElement = newElement.nextElementSibling;
+                        if (nextElement) {
+                            newElements.insertBefore(nextElement, newElement);
+                            updateElementOrder();
+                        }
+                    });
+                });
+        });
+
+        function updateElementOrder() {
+            Array.from(newElements.children).forEach((element, index) => {
+                element.setAttribute('data-order', index.toString());
+                element.id = `element-${index}`;
+                const nameInput = element.querySelector(`input[name^="elements["]`);
+                const typeSelect = element.querySelector(`select[name^="elements["]`);
+                const contentInputs = element.querySelectorAll(`textarea[name^="elements["], input[name^="elements["], input[type="file"][name^="elements["]`);
+
+                if (nameInput) nameInput.name= `elements[${index}][name]`;
+                if (typeSelect) typeSelect.name = `elements[${index}][type]`;
+                contentInputs.forEach(input => {
+                    const name = input.name.replace(/\[\d+]/, `[${index}]`);
+                    input.name = name;
+                    input.id= name;
                 });
             });
-
-        });
+        }
     </script>
 </x-layouts.app>

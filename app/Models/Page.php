@@ -7,11 +7,33 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Page extends Model
 {
     /** @use HasFactory<PageFactory> */
     use HasFactory;
+
+    protected static function boot(): void
+    {
+        parent::boot();
+
+        static::saving(function($page) {
+            if (!$page->exists || $page->isDirty('title')) {
+                $page->slug = Str::slug($page->title);
+            }
+        });
+
+        static::deleting(function($page) {
+            foreach ($page->children as $child) {
+                $child->delete();
+            }
+            foreach ($page->elements as $element) {
+                $element->contents()->delete();
+                $element->delete();
+            }
+        });
+    }
 
     protected $fillable = ['title', 'slug', 'parent_id'];
 
@@ -33,5 +55,10 @@ class Page extends Model
     public function elements(): HasMany
     {
         return $this->hasMany(Element::class);
+    }
+
+    public function template(): BelongsTo
+    {
+        return $this->belongsTo(Template::class);
     }
 }

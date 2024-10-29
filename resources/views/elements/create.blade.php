@@ -51,7 +51,7 @@
                             <textarea name="content" id="content-type-table" cols="30" rows="10" class="w-full p-2 border-2 border-redshift-100 rounded-lg"></textarea>
                         </div>
                         <div class="mb-4">
-                            <x-button-redshift-dark-full type="submit">Create</x-button-redshift-dark-full>
+                            <x-buttons.redshift-dark-full type="submit">Create</x-buttons.redshift-dark-full>
                         </div>
                     </div>
                 </form>

@@ -12,7 +12,7 @@
         <form action="{{ route('logout') }}" method="POST">
             @csrf
             @method('DELETE')
-            <button type="submit">Logout</button>
+            <x-buttons.redshift-outline type="submit">Logout</x-buttons.redshift-outline>
         </form>
     @endauth
 </x-layouts.app>

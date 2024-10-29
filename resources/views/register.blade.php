@@ -39,6 +39,6 @@
                 <p>{{ $message }}</p>
             @enderror
         </div>
-        <button type="submit" class="btn btn-primary">Register</button>
+        <x-buttons.redshift-outline type="submit">Register</x-buttons.redshift-outline>
     </form>
 </x-layouts.auth>

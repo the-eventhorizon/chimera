@@ -18,6 +18,9 @@ export default {
                     600: '#2f77e1',
                 }
             },
+            scale: {
+                '102': '1.02',
+            },
         },
     },
     plugins: [

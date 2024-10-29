@@ -16,19 +16,21 @@ class ElementController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, Page $page)
+    public function store(Request $request)
     {
         $attributes = $request->validate([
-            'name' => 'required|string',
-            'type' => 'required|string'
+            'name' => 'string|nullable',
+            'type' => 'string|nullable',
+            'page_id' => 'required|exists:pages,id',
         ]);
 
         $element = Element::create($attributes);
 
+        $page = Page::find($attributes['page_id']);
         $element->page()->associate($page);
         $element->save();
 
-        return redirect()->route('pages.show', ['page' => $page->slug]);
+        return response()->json($element, 201);
     }
 
     /**

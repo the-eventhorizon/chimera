@@ -12,18 +12,20 @@ class ContentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, Element $element)
+    public function store(Request $request)
     {
         $attributes = $request->validate([
-            'content' => 'required'
+            'content' => 'required|string',
+            'element_id' => 'required|exists:elements,id'
         ]);
 
         $content = Content::create($attributes);
 
+        $element = Element::find($attributes['element_id']);
         $content->element()->associate($element);
         $content->save();
 
-        return redirect()->route('pages.show', ['page' => $element->page->slug]);
+        return response()->json($content, 201);
     }
 
     /**

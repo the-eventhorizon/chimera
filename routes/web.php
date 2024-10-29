@@ -10,6 +10,10 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\PageController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/new-element', function () {
+    $elementCount = request('elementCount');
+    return view('components.new-element', compact('elementCount'));
+});
 
 // Auth routes
 

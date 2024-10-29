@@ -18,6 +18,6 @@
                 <p>{{ $message }}</p>
             @enderror
         </div>
-        <button type="submit" class="btn btn-primary">Login</button>
+        <x-buttons.redshift-outline type="submit">Login</x-buttons.redshift-outline>
     </form>
 </x-layouts.auth>

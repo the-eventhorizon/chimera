@@ -30,7 +30,39 @@
             </select>
         </div>
         <div class="mb-4">
-            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">Create</button>
+            <label for="template" class="block text-sm font-medium text-redshift-200">Template</label>
+            <select name="template" id="template" class="form-select rounded-md shadow-sm mt-1 block w-full">
+                <option value="">Select a template</option>
+                <option value="_new">New Template</option>
+                @foreach($templates as $template)
+                    <option value="{{ $template->id }}">{{ $template->name }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div id="new-template" class="hidden">
+            <div class="mb-4">
+                <label for="name" class="block text-sm font-medium text-redshift-200">Name</label>
+                <input type="text" name="name" id="name" class="form-input rounded-md shadow-sm mt-1 block w-full"
+                       value="{{ old('name') }}" disabled="disabled"/>
+            </div>
+        </div>
+        <div class="mb-4">
+            <x-buttons.redshift-light-outline type="submit">Create</x-buttons.redshift-light-outline>
         </div>
     </form>
+
+    <script>
+        const newTemplate = document.getElementById('new-template');
+        const name = document.getElementById('name');
+
+        document.getElementById('template').addEventListener('change', () => {
+            if (document.getElementById('template').value === '_new') {
+                newTemplate.classList.remove('hidden');
+                name.removeAttribute('disabled');
+            } else {
+                newTemplate.classList.add('hidden');
+                name.setAttribute('disabled', 'disabled');
+            }
+        });
+    </script>
 </x-layouts.app>

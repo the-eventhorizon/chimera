@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Content;
+use App\Models\Element;
 use App\Models\Page;
+use App\Models\Template;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -31,23 +34,33 @@ class PageController extends Controller
      */
     public function store(Request $request)
     {
+        //dd($request->all());
         $attributes = $request->validate([
             'title' => 'required|string',
-            'parent' => 'nullable|exists:pages,id'
+            'parent' => 'nullable|exists:pages,id',
+            'template' => 'required',
         ]);
         //dd($attributes);
+
+        $template = Template::findOr($attributes['template'], function () use ($attributes) {
+            return Template::create([
+                'name' => $attributes['template'],
+                'file' => Str::slug($attributes['template'])
+            ]);
+        });
+
         $page = Page::create(
             [
             'title' => $attributes['title'],
-            'slug' => Str::replace(' ', '-', Str::lower($attributes['title']))
             ]);
+        $page->template()->associate($template);
 
         if ($request->has('parent')) {
             $parent = Page::find($attributes['parent']);
             $page->parent()->associate($parent);
-            $page->save();
-        }
 
+        }
+        $page->save();
         return redirect()->route('pages.index')->with('success', 'Page created successfully');
     }
 
@@ -64,7 +77,8 @@ class PageController extends Controller
      */
     public function edit(Page $page)
     {
-        return view('pages.edit', ['page' => $page]);
+        $templates = Template::all();
+        return view('pages.edit', ['page' => $page, 'templates' => $templates]);
     }
 
     /**
@@ -72,7 +86,46 @@ class PageController extends Controller
      */
     public function update(Request $request, Page $page)
     {
-        //
+
+        $attributes = $request->validate([
+            'title' => 'required|string',
+            'parent' => 'nullable|exists:pages,id',
+            'elements' => 'nullable|array',
+            'elements.*.name' => 'string|nullable',
+            'elements.*.type' => 'string|nullable',
+            'elements.*.content' => 'sometimes|required'
+        ]);
+
+        $template = Template::firstOrCreate(['name' => $attributes['template']]);
+
+        $page->update([
+            'title' => $attributes['title'],
+        ]);
+        $page->template()->associate($template);
+        if ($request->has('parent')) {
+            $parent = Page::find($attributes['parent']);
+            $page->parent()->associate($parent);
+        } else {
+            $page->parent()->dissociate();
+        }
+        $page->save();
+
+        if ($request->has('elements')) {
+            foreach ($attributes['elements'] as $element) {
+
+                $element = Element::create([
+                    'name' => $element['name'],
+                    'type' => $element['type'],
+                ]);
+                $element->page()->associate($page);
+                $element->save();
+                $content = Content::create([
+                    'content' => $element['content']
+                ]);
+                $content->element()->associate($element);
+                $content->save();
+            }
+        }
     }
 
     /**
@@ -80,6 +133,7 @@ class PageController extends Controller
      */
     public function destroy(Page $page)
     {
-        //
+        $page->delete();
+        return redirect()->route('pages.index')->with('success', 'Page deleted successfully');
     }
 }
