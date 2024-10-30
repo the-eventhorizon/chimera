@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Content;
 use App\Models\Element;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class ContentController extends Controller
@@ -12,7 +13,7 @@ class ContentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         $attributes = $request->validate([
             'content' => 'required|string',
@@ -26,22 +27,6 @@ class ContentController extends Controller
         $content->save();
 
         return response()->json($content, 201);
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Content $content)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Content $content)
-    {
-        //
     }
 
     /**

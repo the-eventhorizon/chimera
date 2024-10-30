@@ -2,6 +2,9 @@
     <x-slot:title>
         | Create Page
     </x-slot>
+    <x-slot:head>
+        @vite('resources/js/checkSelectedOption.js')
+    </x-slot:head>
     <form action="{{ route('pages.store') }}" method="POST">
         @csrf
         <div class="mb-4">
@@ -19,7 +22,11 @@
                 @php
                     function renderPageOptions($parents, $prefix = ''): void {
                         foreach ($parents as $page) {
-                            echo "<option value=\"{$page->id}\">{$prefix} {$page->title}</option>";
+                            if (old('parent') == $page->id) {
+                                echo "<option value=\"{$page->id}\" selected>{$prefix} {$page->title}</option>";
+                            } else {
+                                echo "<option value=\"{$page->id}\">{$prefix} {$page->title}</option>";
+                            }
                             if ($page->children) {
                             renderPageOptions($page->children, $prefix . '--');
                         }
@@ -33,9 +40,10 @@
             <label for="template" class="block text-sm font-medium text-redshift-200">Template</label>
             <select name="template" id="template" class="form-select rounded-md shadow-sm mt-1 block w-full">
                 <option value="">Select a template</option>
-                <option value="_new">New Template</option>
+                <option value="_new" @selected(old('template') == '_new')>New Template</option>
                 @foreach($templates as $template)
-                    <option value="{{ $template->id }}">{{ $template->name }}</option>
+                    <option
+                        value="{{ $template->id }}" @selected(old('template') == $template)>{{ $template->name }}</option>
                 @endforeach
             </select>
         </div>
@@ -50,19 +58,4 @@
             <x-buttons.redshift-light-outline type="submit">Create</x-buttons.redshift-light-outline>
         </div>
     </form>
-
-    <script>
-        const newTemplate = document.getElementById('new-template');
-        const name = document.getElementById('name');
-
-        document.getElementById('template').addEventListener('change', () => {
-            if (document.getElementById('template').value === '_new') {
-                newTemplate.classList.remove('hidden');
-                name.removeAttribute('disabled');
-            } else {
-                newTemplate.classList.add('hidden');
-                name.setAttribute('disabled', 'disabled');
-            }
-        });
-    </script>
 </x-layouts.app>

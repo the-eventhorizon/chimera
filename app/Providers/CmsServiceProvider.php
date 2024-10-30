@@ -8,6 +8,7 @@ use App\Models\Template;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Str;
 
 class CmsServiceProvider extends ServiceProvider
 {
@@ -24,9 +25,9 @@ class CmsServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-
         if (!App::runningInConsole()) {
             $this->passDataToViews();
+            $this->checkTemplateFiles();
         }
     }
 
@@ -39,6 +40,29 @@ class CmsServiceProvider extends ServiceProvider
             'settings' => $settings,
             'parents' => $parents,
             'templates' => $templates,
+        ]);
+    }
+
+    private function checkTemplateFiles(): void
+    {
+        $files = array_map(function ($file) {
+            return Str::chopEnd(Str::afterLast($file, '/'), '.blade.php');
+        }, glob(resource_path('views/templates/*.blade.php')));
+        //dd($files);
+        $templates = Template::all();
+        $templateFiles = $templates->pluck('file')->toArray();
+        $newFiles = array_diff($files, $templateFiles);
+        foreach ($newFiles as $file) {
+            $this->createTemplateFile($file);
+        }
+    }
+
+    private function createTemplateFile(string $file): void
+    {
+        $name = Str::title(Str::replace('-', ' ', $file));
+        Template::create([
+            'name' => $name,
+            'file' => $file,
         ]);
     }
 }

@@ -11,6 +11,15 @@ class Element extends Model
 {
     use HasFactory;
 
+    protected static function boot(): void
+    {
+        parent::boot();
+
+        static::deleting(function($element) {
+            $element->contents()->delete();
+        });
+    }
+
     protected $fillable = ['name', 'type', 'page_id'];
 
     public function page(): BelongsTo

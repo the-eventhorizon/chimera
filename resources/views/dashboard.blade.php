@@ -27,11 +27,11 @@
                 <p class="text-2xl font-semibold text-gray-900 dark:text-white">Pages</p>
                 <span class="text-gray-700 dark:text-gray-300">Total: {{ \App\Models\Page::all()->count() }}</span>
             </x-col>
-            <x-col class="group flex items-center justify-center flex-col transition-transform hover:scale-102" href="{{ route('elements.create', ['page' => 1]) }}">
+            <x-col class="group flex items-center justify-center flex-col transition-transform hover:scale-102" href="{{ route('templates.create') }}">
                 <x-svgs.solid.general.grid
                     class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400"></x-svgs.solid.general.grid>
-                <p class="text-2xl font-semibold text-gray-900 dark:text-white">Elements</p>
-                <span class="text-gray-700 dark:text-gray-300">Total: {{ \App\Models\Element::all()->count() }}</span>
+                <p class="text-2xl font-semibold text-gray-900 dark:text-white">Templates</p>
+                <span class="text-gray-700 dark:text-gray-300">Total: {{ \App\Models\Template::all()->count() }}</span>
             </x-col>
             <x-col class="group flex flex-col items-center justify-center transition-transform hover:scale-102" href="{{ route('media') }}">
                 <x-svgs.solid.files-folders.folder

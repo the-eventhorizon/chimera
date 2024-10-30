@@ -12,11 +12,12 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     @vite('resources/js/app.js')
-    <title>{{ config('app.name') }} {{ $title }}</title>
+    {{ $scripts ?? '' }}
+    <title>{{ config('app.name') }} {{ $title ?? '' }}</title>
 </head>
 <body class="h-full bg-redshift-100">
 @auth
-    <x-sidebar></x-sidebar>
+    <x-sidebar/>
 @endauth
 <main class="p-4 {{ Auth::check() ? 'md:ml-64 ' : 'md:mx-64 ' }}h-auto pt-20 bg-redshift-100">
     <div class="p-4">

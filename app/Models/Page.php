@@ -2,13 +2,19 @@
 
 namespace App\Models;
 
+use App\Models\Scopes\OrderScope;
 use Database\Factories\PageFactory;
+use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
+#[ScopedBy([
+    OrderScope::class,
+])]
 class Page extends Model
 {
     /** @use HasFactory<PageFactory> */
@@ -29,7 +35,6 @@ class Page extends Model
                 $child->delete();
             }
             foreach ($page->elements as $element) {
-                $element->contents()->delete();
                 $element->delete();
             }
         });
@@ -60,5 +65,18 @@ class Page extends Model
     public function template(): BelongsTo
     {
         return $this->belongsTo(Template::class);
+    }
+
+    public function getAllParents(): Collection
+    {
+        $parents = collect();
+
+        $parent = $this->parent;
+        while ($parent) {
+            $parents->push($parent);
+            $parent = $parent->parent;
+        }
+
+        return $parents;
     }
 }

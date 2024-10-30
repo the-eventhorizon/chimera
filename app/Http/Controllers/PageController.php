@@ -6,15 +6,18 @@ use App\Models\Content;
 use App\Models\Element;
 use App\Models\Page;
 use App\Models\Template;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Illuminate\View\View;
 
 class PageController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): View
     {
         $parents = Page::whereNull('parent_id')->with('children')->get();
         return view('pages.index', ['parents' => $parents]);
@@ -23,7 +26,7 @@ class PageController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): View
     {
         $pages = Page::all();
         return view('pages.create', ['pages' => $pages]);
@@ -32,26 +35,36 @@ class PageController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         //dd($request->all());
         $attributes = $request->validate([
             'title' => 'required|string',
             'parent' => 'nullable|exists:pages,id',
             'template' => 'required',
+            'name' => 'required_if:template,_new',
         ]);
         //dd($attributes);
 
-        $template = Template::findOr($attributes['template'], function () use ($attributes) {
-            return Template::create([
-                'name' => $attributes['template'],
-                'file' => Str::slug($attributes['template'])
+        if ($attributes['template'] === '_new') {
+            $template = Template::create([
+                'name' => $attributes['name'],
+                'file' => Str::slug($attributes['name']),
             ]);
-        });
+            $fileContent = <<<HTML
+            <div>
+            <!--      Your content here      -->
+            </div>
 
+            HTML;
+            File::put(resource_path('views/templates/' . $template->file . '.blade.php'), $fileContent);
+        } else {
+            $template = Template::find($attributes['template']);
+        }
+        //dd($template);
         $page = Page::create(
             [
-            'title' => $attributes['title'],
+                'title' => $attributes['title'],
             ]);
         $page->template()->associate($template);
 
@@ -67,7 +80,7 @@ class PageController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Page $page)
+    public function show(Page $page): View
     {
         return view('pages.show', ['page' => $page]);
     }
@@ -75,7 +88,7 @@ class PageController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Page $page)
+    public function edit(Page $page): View
     {
         $templates = Template::all();
         return view('pages.edit', ['page' => $page, 'templates' => $templates]);
@@ -84,12 +97,14 @@ class PageController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Page $page)
+    public function update(Request $request, Page $page): RedirectResponse
     {
 
         $attributes = $request->validate([
             'title' => 'required|string',
             'parent' => 'nullable|exists:pages,id',
+            'template' => 'required',
+            'name' => 'required_if:template,_new',
             'elements' => 'nullable|array',
             'elements.*.name' => 'string|nullable',
             'elements.*.type' => 'string|nullable',
@@ -126,12 +141,13 @@ class PageController extends Controller
                 $content->save();
             }
         }
+        return redirect()->route('pages.index')->with('success', 'Page updated successfully');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Page $page)
+    public function destroy(Page $page): RedirectResponse
     {
         $page->delete();
         return redirect()->route('pages.index')->with('success', 'Page deleted successfully');

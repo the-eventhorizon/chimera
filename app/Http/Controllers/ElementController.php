@@ -8,10 +8,6 @@ use Illuminate\Http\Request;
 
 class ElementController extends Controller
 {
-    public function create(Page $page)
-    {
-        return view('elements.create', ['page' => $page]);
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -31,22 +27,6 @@ class ElementController extends Controller
         $element->save();
 
         return response()->json($element, 201);
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Element $element)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Element $element)
-    {
-        //
     }
 
     /**

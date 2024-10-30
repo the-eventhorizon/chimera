@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ElementController;
+use App\Http\Controllers\TemplateController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
@@ -8,6 +9,8 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\FrontendController;
+use App\Models\Page;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/new-element', function () {
@@ -38,6 +41,14 @@ Route::middleware('auth')->group(function () {
     Route::put('/pages/{page}/{element}', [ElementController::class, 'update'])->name('elements.update');
     Route::delete('/page/{page}/{element}', [ElementController::class, 'destroy'])->name('elements.destroy');
 
+    Route::get('/templates', [TemplateController::class, 'index'])->name('templates.index');
+    Route::get('/templates/create', [TemplateController::class, 'create'])->name('templates.create');
+    Route::post('/templates', [TemplateController::class, 'store'])->name('templates.store');
+    Route::get('/templates/{template}', [TemplateController::class, 'show'])->name('templates.show');
+    Route::get('/templates/{template}/edit', [TemplateController::class, 'edit'])->name('templates.edit');
+    Route::put('/templates/{template}', [TemplateController::class, 'update'])->name('templates.update');
+    Route::delete('/templates/{template}', [TemplateController::class, 'destroy'])->name('templates.destroy');
+
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');
@@ -56,3 +67,13 @@ Route::middleware('auth')->group(function () {
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
 
 });
+
+foreach (Page::where('protected' , 0)->get() as $page) {
+    $uri = $page->getAllParents()->reverse()->pluck('slug')->implode('/'). '/' . $page->slug;
+    Route::get($uri, [FrontendController::class, 'show'])->name('frontend.'.$page->slug);
+}
+
+foreach (Page::where('protected', 1)->get() as $page) {
+    $uri = $page->getAllParents()->reverse()->pluck('slug')->implode('/'). '/' . $page->slug;
+    Route::get($uri, [FrontendController::class, 'show'])->name('frontend.'.$page->slug)->middleware('auth');
+}

@@ -6,7 +6,7 @@ const origin = `${process.env.DDEV_PRIMARY_URL}:${port}`
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: ['resources/css/app.css', 'resources/js/*.js'],
             refresh: true,
         }),
     ],

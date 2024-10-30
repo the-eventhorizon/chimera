@@ -2,5 +2,5 @@
     <x-slot:title>
         | {{ $page->title }}
     </x-slot>
-    <a href="{{ route('pages.edit', ['page' => $page]) }}">Edit</a>
+    <x-links.edit href="{{ route('pages.edit', ['page' => $page]) }}">Edit</x-links.edit>
 </x-layouts.app>
