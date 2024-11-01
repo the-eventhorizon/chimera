@@ -1,8 +1,13 @@
 const addElementButton = document.getElementById('add-element-button');
 const newElements = document.getElementById('new-elements');
 let elementCount = 0;
+
 addElementButton.addEventListener('click', () => {
-    fetch(`/new-element?elementCount=${elementCount}`)
+    fetch(`/new-element?elementCount=${elementCount}`, {
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+        }
+    })
         .then(response => response.text())
         .then(html => {
             const newElement = document.createElement('div');

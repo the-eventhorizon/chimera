@@ -4,62 +4,41 @@ namespace App\Http\Controllers;
 
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class SettingController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         return view('settings.index');
     }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
-    }
+        $attributes = $request->validate([
+            'name' => 'required',
+            'value' => 'required',
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Setting $setting)
-    {
-        //
-    }
+        Setting::create([
+            'name' => $attributes['name'],
+            'slug' => Str::slug($attributes['name']),
+            'value' => $attributes['value'],
+        ]);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Setting $setting)
-    {
-        //
+        return redirect()->route('settings.index');
     }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Setting $setting)
+    public function update(Request $request)
     {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Setting $setting)
-    {
-        //
+        $attributes = $request->validate([
+            'setting' => 'nullable',
+            'setting.*.value' => 'nullable',
+        ]);
+        // update value of all the settings, get names from input name
+        foreach ($attributes['setting'] as $setting) {
+            Setting::where('slug', $setting['slug'])->update([
+                'value' => $setting['value']
+            ]);
+        }
+        return redirect()->route('settings.index');
     }
 }

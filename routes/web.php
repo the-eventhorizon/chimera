@@ -14,8 +14,11 @@ use App\Models\Page;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/new-element', function () {
-    $elementCount = request('elementCount');
-    return view('components.new-element', compact('elementCount'));
+    if (request()->ajax()) {
+        $elementCount = request('elementCount');
+        return view('components.new-element', compact('elementCount'));
+    }
+    abort(403);
 });
 
 // Auth routes
@@ -64,16 +67,17 @@ Route::middleware('auth')->group(function () {
     Route::get('/help', [HomeController::class, 'help'])->name('help');
     Route::get('/dashboard', [HomeController::class, 'dashboard'])->name('dashboard');
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
+    Route::post('/settings', [SettingController::class, 'store'])->name('settings.store');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
 
 });
 
-foreach (Page::where('protected' , 0)->get() as $page) {
-    $uri = $page->getAllParents()->reverse()->pluck('slug')->implode('/'). '/' . $page->slug;
-    Route::get($uri, [FrontendController::class, 'show'])->name('frontend.'.$page->slug);
+foreach (Page::where('protected', 0)->get() as $page) {
+    $uri = $page->getAllParents()->reverse()->pluck('slug')->implode('/') . '/' . $page->slug;
+    Route::get($uri, [FrontendController::class, 'show'])->name('frontend.' . $page->slug);
 }
 
 foreach (Page::where('protected', 1)->get() as $page) {
-    $uri = $page->getAllParents()->reverse()->pluck('slug')->implode('/'). '/' . $page->slug;
-    Route::get($uri, [FrontendController::class, 'show'])->name('frontend.'.$page->slug)->middleware('auth');
+    $uri = $page->getAllParents()->reverse()->pluck('slug')->implode('/') . '/' . $page->slug;
+    Route::get($uri, [FrontendController::class, 'show'])->name('frontend.' . $page->slug)->middleware('auth');
 }

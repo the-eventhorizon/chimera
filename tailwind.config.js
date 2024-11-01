@@ -27,11 +27,5 @@ export default {
         require('@tailwindcss/typography'),
         require('@tailwindcss/forms'),
         require('flowbite/plugin'),
-        require('daisyui'),
     ],
-    daisyui: {
-        styled: true,
-        themes: ['light'],
-        rtl: false,
-    },
 }
