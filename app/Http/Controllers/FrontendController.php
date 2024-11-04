@@ -14,6 +14,9 @@ class FrontendController extends Controller
         if (!$page->template) {
             abort(500);
         }
-        return view('templates.'.$page->template->name, compact('page'));
+        if ($page->theme) {
+            return view('Frontend.themes.'.$page->theme->name.'.'.$page->template->name, compact('page'));
+        }
+        return view('Frontend.templates.themes.default'.$page->template->name, compact('page'));
     }
 }

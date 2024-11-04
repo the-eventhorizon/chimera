@@ -3,45 +3,49 @@
 namespace App\Http\Controllers;
 
 use App\Models\Template;
+use Illuminate\Filesystem\Filesystem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 
 class TemplateController extends Controller
 {
+    public function index()
+    {
+        return view('templates.index');
+    }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    public function create()
+    {
+        return view('templates.create');
+    }
+
     public function store(Request $request)
     {
         $attributes = $request->validate([
             'name' => 'required|string',
-            'file' => 'required|string',
         ]);
+        $template = Template::create([
+            'name' => $attributes['name'],
+            'file' => Str::slug($attributes['name']),
+        ]);
+        $fileContent = <<<HTML
+            <div>
+            <!--      Your content here      -->
+            </div>
 
-        $template = Template::create($attributes);
-        return response()->json($template, 201);
+            HTML;
+        File::ensureDirectoryExists(resource_path('views/Frontend/templates'));
+        File::put(resource_path('views/Frontend/templates/' . $template->file . '.blade.php'), $fileContent);
+
+        return redirect()->route('templates.index')->with('success', 'Template created successfully');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Template $template)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Template $template)
     {
-        $file = $template->file . 'blade.php';
-        //delete file
-        File::delete(resource_path('views/templates/' . $file));
+        $file = 'views/Frontend/templates/' . $template->file . '.blade.php';
+        File::delete($file);
         $template->delete();
-
         return redirect()->route('templates.index')->with('success', 'Template deleted successfully');
-
     }
 }

@@ -12,6 +12,10 @@ class Template extends Model
 
     protected $fillable = ['name', 'file'];
 
+    public function getRouteKeyName(): string
+    {
+        return 'file';
+    }
     public function pages(): HasMany
     {
         return $this->hasMany(Page::class);

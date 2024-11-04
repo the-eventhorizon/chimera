@@ -57,7 +57,8 @@ class PageController extends Controller
             </div>
 
             HTML;
-            File::put(resource_path('views/templates/' . $template->file . '.blade.php'), $fileContent);
+            File::ensureDirectoryExists(resource_path('views/Frontend/templates'));
+            File::put(resource_path('views/Frontend/templates/' . $template->file . '.blade.php'), $fileContent);
         } else {
             $template = Template::find($attributes['template']);
         }

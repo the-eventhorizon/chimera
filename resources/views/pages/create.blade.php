@@ -2,9 +2,9 @@
     <x-slot:title>
         | Create Page
     </x-slot>
-    <x-slot:head>
+    <x-slot:scripts>
         @vite('resources/js/checkSelectedOption.js')
-    </x-slot:head>
+    </x-slot>
     <form action="{{ route('pages.store') }}" method="POST">
         @csrf
         <div class="mb-4">

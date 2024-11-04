@@ -7,7 +7,7 @@ use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         return view('home');
     }
@@ -15,5 +15,14 @@ class HomeController extends Controller
     public function dashboard(): View
     {
         return view('dashboard');
+    }
+
+    public function newElement(): View
+    {
+        if (request()->ajax()) {
+            $elementCount = request('elementCount');
+            return view('components.new-element', compact('elementCount'));
+        }
+        abort(403);
     }
 }

@@ -17,50 +17,50 @@
         <div class="grid grid-cols-3 gap-4">
             <x-col class="group flex items-center justify-center flex-col transition-transform hover:scale-102" href="{{ route('users.index') }}">
                 <x-svgs.solid.user.users
-                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400"></x-svgs.solid.user.users>
+                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400" />
                 <p class="text-2xl font-semibold text-gray-900 dark:text-white">Users</p>
                 <span class="text-gray-700 dark:text-gray-300">Total: {{ \App\Models\User::all()->count() }}</span>
             </x-col>
             <x-col class="group flex items-center justify-center flex-col transition-transform hover:scale-102" href="{{ route('pages.index') }}">
                 <x-svgs.solid.files-folders.file
-                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400"></x-svgs.solid.files-folders.file>
+                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400" />
                 <p class="text-2xl font-semibold text-gray-900 dark:text-white">Pages</p>
                 <span class="text-gray-700 dark:text-gray-300">Total: {{ \App\Models\Page::all()->count() }}</span>
             </x-col>
-            <x-col class="group flex items-center justify-center flex-col transition-transform hover:scale-102" href="{{ route('templates.create') }}">
+            <x-col class="group flex items-center justify-center flex-col transition-transform hover:scale-102" href="{{ route('templates.index') }}">
                 <x-svgs.solid.general.grid
-                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400"></x-svgs.solid.general.grid>
+                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400" />
                 <p class="text-2xl font-semibold text-gray-900 dark:text-white">Templates</p>
                 <span class="text-gray-700 dark:text-gray-300">Total: {{ \App\Models\Template::all()->count() }}</span>
             </x-col>
             <x-col class="group flex flex-col items-center justify-center transition-transform hover:scale-102" href="{{ route('media') }}">
                 <x-svgs.solid.files-folders.folder
-                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400"></x-svgs.solid.files-folders.folder>
+                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400" />
                 <p class="text-2xl font-semibold text-gray-900 dark:text-white">Media</p>
             </x-col>
             <x-col class="group flex items-center justify-center flex-col transition-transform hover:scale-102" href="{{ route('settings.index') }}">
                 <x-svgs.solid.general.cog
-                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400"></x-svgs.solid.general.cog>
+                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400" />
                 <p class="text-2xl font-semibold text-gray-900 dark:text-white">Settings</p>
             </x-col>
             <x-col class="group flex flex-col items-center justify-center transition-transform hover:scale-102" href="{{ route('logs') }}">
                 <x-svgs.solid.files-folders.file-code
-                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400"></x-svgs.solid.files-folders.file-code>
+                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400" />
                 <p class="text-2xl font-semibold text-gray-900 dark:text-white">Logs</p>
             </x-col>
             <x-col class="group flex flex-col items-center justify-center transition-transform hover:scale-102" href="{{ route('activity') }}">
                 <x-svgs.outline.general.chart
-                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400"></x-svgs.outline.general.chart>
+                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400" />
                 <p class="text-2xl font-semibold text-gray-900 dark:text-white">Activity</p>
             </x-col>
             <x-col class="group flex flex-col items-center justify-center transition-transform hover:scale-102" href="{{ route('reports') }}">
                 <x-svgs.solid.files-folders.file-pen
-                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400"></x-svgs.solid.files-folders.file-pen>
+                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400"/>
                 <p class="text-2xl font-semibold text-gray-900 dark:text-white">Reports</p>
             </x-col>
             <x-col class="group flex flex-col items-center justify-center transition-transform hover:scale-102" href="{{ route('help') }}">
                 <x-svgs.solid.general.question-circle
-                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400"></x-svgs.solid.general.question-circle>
+                    class="w-24 text-redshift-500 transition-colors group-hover:text-redshift-400"/>
                 <p class="text-2xl font-semibold text-gray-900 dark:text-white">Help</p>
             </x-col>
         </div>
