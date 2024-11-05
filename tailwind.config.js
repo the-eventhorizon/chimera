@@ -26,6 +26,9 @@ export default {
     plugins: [
         require('@tailwindcss/typography'),
         require('@tailwindcss/forms'),
-        require('flowbite/plugin'),
+        require('flowbite-typography'),
+        require('flowbite/plugin')({
+            wysiwyg: true,
+        })
     ],
 }
