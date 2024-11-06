@@ -48,16 +48,21 @@ class ThemeController extends Controller
         $activeTheme = Theme::where('active', true)->first();
         $activeTheme?->update(['active' => false]);
         $theme->update(['active' => true]);
+        $newTemplate = $theme->templates()->first();
 
         $pages = Page::all();
         foreach ($pages as $page) {
-            $page->template()->disassociate();
+            if ($newTemplate) {
+                $page->template()->associate($newTemplate);
+            } else {
+                $page->template()->dissociate();
+            }
             $page->save();
         }
 
         return redirect()->route('themes.index')->with([
             'success' => 'Theme activated successfully',
-            'warning' => 'All pages have been disassociated from their templates'
+            'warning' => "All pages now use ".$theme->name."'s default template. You may need to update the layout of each page."
         ]);
     }
 }
