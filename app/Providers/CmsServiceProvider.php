@@ -28,10 +28,7 @@ class CmsServiceProvider extends ServiceProvider
     {
         if (!App::runningInConsole()) {
             $this->passDataToViews();
-        }
-
-        foreach (Theme::all() as $theme) {
-            Blade::anonymousComponentPath(resource_path('views/Frontend/themes/'.$theme.'/components'), $theme);
+            $this->registerThemePaths();
         }
     }
 
@@ -45,5 +42,13 @@ class CmsServiceProvider extends ServiceProvider
             'parents' => $parents,
             'templates' => $templates,
         ]);
+    }
+
+    private function registerThemePaths(): void
+    {
+        $themes = Theme::all();
+        foreach ($themes as $theme) {
+            Blade::anonymousComponentPath(resource_path('views/Frontend/themes/'.$theme.'/components'), $theme);
+        }
     }
 }
