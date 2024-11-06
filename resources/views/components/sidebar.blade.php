@@ -8,14 +8,14 @@
         <ul class="space-y-2 font-medium">
             <li>
                 <x-list-item href="{{ route('dashboard') }}">
-                    <x-svgs.solid.general.chart-pie class="text-redshift-500 hover:text-redshift-400"></x-svgs.solid.general.chart-pie>
+                    <x-svgs.solid.general.chart-pie class="text-redshift-500 hover:text-redshift-400 w-6 h-6"></x-svgs.solid.general.chart-pie>
                     <span class="ms-3">Dashboard</span>
                 </x-list-item>
             </li>
             <li>
                 <div class="flex w-full justify-between">
                     <x-list-item href="{{ route('pages.index') }}">
-                        <x-svgs.solid.general.book-open class="text-redshift-500 hover:text-redshift-400"></x-svgs.solid.general.book-open>
+                        <x-svgs.solid.general.book-open class="text-redshift-500 hover:text-redshift-400 w-6 h-6"></x-svgs.solid.general.book-open>
                         <span class="ms-3">Pages</span>
                     </x-list-item>
                     <button type="button" aria-controls="dropdown-pages" data-collapse-toggle="dropdown-pages" class="rounded-lg px-2 text-redshift-200 hover:text-redshift-100 hover:bg-redshift-200">
