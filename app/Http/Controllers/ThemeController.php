@@ -27,4 +27,27 @@ class ThemeController extends Controller
 
         return redirect()->route('themes.index')->with('success', 'Theme created successfully');
     }
+
+    public function update (Request $request, Theme $theme)
+    {
+        $attributes = $request->validate([
+            'name' => 'required|string',
+            'description' => 'required|string',
+            'author' => 'required|string',
+            'version' => 'required|string',
+        ]);
+
+        $theme->update($attributes);
+
+        return redirect()->route('themes.index')->with('success', 'Theme updated successfully');
+    }
+
+    public function activate(Theme $theme)
+    {
+        $activeTheme = Theme::where('active', true)->first();
+        $activeTheme?->update(['active' => false]);
+        $theme->update(['active' => true]);
+
+        return redirect()->route('themes.index')->with('success', 'Theme changed successfully');
+    }
 }
