@@ -14,7 +14,10 @@ class Theme extends Model
         return $this->hasMany(Template::class);
     }
 
-    // get active theme
+    public function isActive(): bool
+    {
+        return (bool) $this->active;
+    }
 
     public static function getActiveTheme(): ?Theme
     {

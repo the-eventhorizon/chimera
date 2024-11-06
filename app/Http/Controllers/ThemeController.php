@@ -6,9 +6,26 @@ use App\Models\Page;
 use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use App\Models\Theme;
+use Illuminate\Support\Str;
 
 class ThemeController extends Controller
 {
+
+    public function index()
+    {
+        $themes = Theme::all();
+        return view('themes.index', [ 'themes' => $themes ]);
+    }
+
+    public function show(Theme $theme)
+    {
+        return view('themes.show', [ 'theme' => $theme ]);
+    }
+
+    public function create()
+    {
+        return view('themes.create');
+    }
     public function store(Request $request)
     {
         $attributes = $request->validate([
@@ -18,15 +35,20 @@ class ThemeController extends Controller
             'version' => 'required|string',
         ]);
 
-        $theme = Theme::create($attributes);
+        $theme = Theme::create(array_merge($attributes, ['slug' => Str::camel($attributes['name'])]));
         //create directory structure
-        $themePath = resource_path('views/Frontend/themes/'.$theme->name);
+        $themePath = resource_path('views/Frontend/themes/'.$theme->slug);
         File::ensureDirectoryExists($themePath);
-        File::ensureDirectoryExists($themePath.'components/layouts');
+        File::ensureDirectoryExists($themePath.'/components/layouts');
         File::ensureDirectoryExists($themePath.'/templates');
         File::copy(resource_path('views/Frontend/themes/default/components/layouts/app.blade.php'), $themePath.'/components/layouts/app.blade.php');
 
         return redirect()->route('themes.index')->with('success', 'Theme created successfully');
+    }
+
+    public function edit(Theme $theme)
+    {
+        return view('themes.edit', [ 'theme' => $theme ]);
     }
 
     public function update (Request $request, Theme $theme)
@@ -40,7 +62,14 @@ class ThemeController extends Controller
 
         $theme->update($attributes);
 
-        return redirect()->route('themes.index')->with('success', 'Theme updated successfully');
+        return redirect()->route('themes.show', ['theme' => $theme])->with('success', 'Theme updated successfully');
+    }
+
+    public function destroy(Theme $theme)
+    {
+        File::deleteDirectory(resource_path('views/Frontend/themes/'.$theme->slug));
+        $theme->delete();
+        return redirect()->route('themes.index')->with('success', 'Theme deleted successfully');
     }
 
     public function activate(Theme $theme)

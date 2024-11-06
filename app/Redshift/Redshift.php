@@ -13,6 +13,7 @@ class Redshift
         require base_path('routes/redshift/setting.php');
         require base_path('routes/redshift/template.php');
         require base_path('routes/redshift/user.php');
+        require base_path('routes/redshift/theme.php');
     }
 
     public static function frontend(): void
