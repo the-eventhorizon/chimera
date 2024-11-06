@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Page;
 use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use App\Models\Theme;
@@ -48,6 +49,15 @@ class ThemeController extends Controller
         $activeTheme?->update(['active' => false]);
         $theme->update(['active' => true]);
 
-        return redirect()->route('themes.index')->with('success', 'Theme changed successfully');
+        $pages = Page::all();
+        foreach ($pages as $page) {
+            $page->template()->disassociate();
+            $page->save();
+        }
+
+        return redirect()->route('themes.index')->with([
+            'success' => 'Theme activated successfully',
+            'warning' => 'All pages have been disassociated from their templates'
+        ]);
     }
 }
