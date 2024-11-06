@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('description')->nullable();
             $table->string('author')->nullable();
             $table->string('version')->nullable();
+            $table->boolean('active')->default(false);
             $table->timestamps();
         });
     }

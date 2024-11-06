@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Page;
+use App\Models\Theme;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -10,13 +11,15 @@ class FrontendController extends Controller
 {
     public function show(): View
     {
+        $theme = Theme::where('active', 1)->first();
         $page = Page::where('slug', basename(request()->path()))->first();
-        if (!$page->template) {
+        if (!$page) {
+            abort(404);
+        }
+        $template = $page->template()->where('theme_id', $theme->id)->first();
+        if (!$template) {
             abort(500);
         }
-        if ($page->theme) {
-            return view('Frontend.themes.'.$page->theme->name.'.'.$page->template->name, compact('page'));
-        }
-        return view('Frontend.templates.themes.default'.$page->template->name, compact('page'));
+        return view('Frontend.templates.themes.'.$theme->name.'.'.$template->name, compact('page'));
     }
 }
