@@ -13,4 +13,11 @@ class Theme extends Model
     {
         return $this->hasMany(Template::class);
     }
+
+    // get active theme
+
+    public static function getActiveTheme(): ?Theme
+    {
+        return self::where('active', 1)->first();
+    }
 }

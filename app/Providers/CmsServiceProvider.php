@@ -46,9 +46,10 @@ class CmsServiceProvider extends ServiceProvider
 
     private function registerThemePaths(): void
     {
-        $themes = Theme::all();
-        foreach ($themes as $theme) {
-            Blade::anonymousComponentPath(resource_path('views/Frontend/themes/'.$theme.'/components'), $theme);
+        $theme = Theme::getActiveTheme();
+        Blade::anonymousComponentPath(resource_path('views/Frontend/themes/default/components'), 'default');
+        if ($theme) {
+            Blade::anonymousComponentPath(resource_path('views/Frontend/themes/'.$theme->name.'/components'), $theme->name);
         }
     }
 }
