@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const arrowIcons = document.querySelectorAll('.arrow');
     arrowIcons.forEach(arrow => {
         arrow.addEventListener('click', function () {
-            arrow.classList.toggle('rotate-180');
+            arrow.querySelector('svg').classList.toggle('rotate-180');
         });
     });
 });

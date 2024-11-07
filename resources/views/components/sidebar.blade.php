@@ -18,9 +18,9 @@
                         <x-svgs.solid.general.book-open class="text-redshift-500 hover:text-redshift-400 w-6 h-6"></x-svgs.solid.general.book-open>
                         <span class="ms-3">Pages</span>
                     </x-list-item>
-                    <button type="button" aria-controls="dropdown-pages" data-collapse-toggle="dropdown-pages" class="rounded-lg px-2 text-redshift-200 hover:text-redshift-100 hover:bg-redshift-200">
+                    <button type="button" aria-controls="dropdown-pages" data-collapse-toggle="dropdown-pages" class="arrow rounded-lg px-2 text-redshift-200 hover:text-redshift-100 hover:bg-redshift-200">
                         <x-svgs.outline.arrows.angle-down
-                            class="transition-transform transform arrow "></x-svgs.outline.arrows.angle-down>
+                            class="transition-transform transform w-6 h-6"/>
                     </button>
                 </div>
                 <ul id="dropdown-pages" class="hidden py-2 space-y-2 transition-transform transform">
