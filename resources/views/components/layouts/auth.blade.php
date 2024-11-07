@@ -11,7 +11,7 @@
 <body class="h-full flex justify-center items-center">
 <main class="p-4 h-auto w-1/3">
     <div class="p-4 bg-redshift-100 mb-4 flex justify-center">
-        <img src="/img/logo.png" alt="redshift-logo" class="w-1/2">
+        <img src="https://cdn.redshift-cms.com/img/logo.png" alt="redshift-logo" class="w-1/2">
     </div>
     <div class="p-4 border-2 border-redshift-200 rounded-lg bg-redshift-500">
         {{ $slot }}

@@ -3,7 +3,7 @@
        aria-label="Sidebar">
     <div class="h-full px-3 py-4 overflow-y-auto bg-redshift-100">
         <a href="{{ route('dashboard') }}" class="flex items-center ps-2.5 mb-5">
-            <img src="{{ asset('img/logo_with_icon.png') }}" class="h-6 me-3 sm:h-12" alt="Redshift Logo" />
+            <img src="{{ asset('https://cdn.redshift-cms.com/img/logo_with_icon.png') }}" class="h-6 me-3 sm:h-12" alt="Redshift Logo" />
         </a>
         <ul class="space-y-2 font-medium">
             <li>
