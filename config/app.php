@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Redshift CMS'),
+    'name' => env('APP_NAME', 'Chimera CMS'),
 
     /*
     |--------------------------------------------------------------------------

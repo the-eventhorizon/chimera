@@ -9,18 +9,18 @@
             <form action="{{ route('themes.activate', ['theme' => $theme]) }}" method="POST">
                 @csrf
                 @method('PATCH')
-                <x-buttons.redshift-light-outline type="submit" :disabled="$theme->isActive()">
+                <x-buttons.chimera-light-outline type="submit" :disabled="$theme->isActive()">
                     <x-svgs.outline.general.check class="w-4 h-4 mr-1"/>
                     {{ $theme->isActive() ? 'Activated' : 'Activate' }}
-                </x-buttons.redshift-light-outline>
+                </x-buttons.chimera-light-outline>
             </form>
             <form action="{{ route('themes.destroy', $theme) }}" method="POST">
                 @csrf
                 @method('DELETE')
-                <x-buttons.redshift-full type="submit">
+                <x-buttons.chimera-full type="submit">
                     <x-svgs.solid.general.trash-bin class="w-4 h-4 mr-1"/>
                     Delete
-                </x-buttons.redshift-full>
+                </x-buttons.chimera-full>
             </form>
         </div>
     </div>

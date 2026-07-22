@@ -28,8 +28,13 @@ class PageController extends Controller
      */
     public function create(): View
     {
-        $pages = Page::all();
-        return view('pages.create', ['pages' => $pages]);
+        $parents = Page::whereNull('parent_id')->with('children')->get();
+        $templates = Template::all();
+
+        return view('pages.create', [
+            'parents' => $parents,
+            'templates' => $templates,
+        ]);
     }
 
     /**
@@ -91,8 +96,14 @@ class PageController extends Controller
      */
     public function edit(Page $page): View
     {
+        $parents = Page::whereNull('parent_id')->with('children')->get();
         $templates = Template::all();
-        return view('pages.edit', ['page' => $page, 'templates' => $templates]);
+
+        return view('pages.edit', [
+            'page' => $page,
+            'templates' => $templates,
+            'parents' => $parents,
+        ]);
     }
 
     /**
@@ -112,7 +123,23 @@ class PageController extends Controller
             'elements.*.content' => 'sometimes|required'
         ]);
 
-        $template = Template::firstOrCreate(['name' => $attributes['template']]);
+        if ($attributes['template'] === '_new') {
+            $template = Template::create([
+                'name' => $attributes['name'],
+                'file' => Str::slug($attributes['name']),
+            ]);
+
+            $fileContent = <<<HTML
+            <div>
+            <!--      Your content here      -->
+            </div>
+
+            HTML;
+            File::ensureDirectoryExists(resource_path('views/Frontend/templates'));
+            File::put(resource_path('views/Frontend/templates/' . $template->file . '.blade.php'), $fileContent);
+        } else {
+            $template = Template::findOrFail((int) $attributes['template']);
+        }
 
         $page->update([
             'title' => $attributes['title'],
@@ -127,16 +154,15 @@ class PageController extends Controller
         $page->save();
 
         if ($request->has('elements')) {
-            foreach ($attributes['elements'] as $element) {
-
+            foreach ($attributes['elements'] as $newElement) {
                 $element = Element::create([
-                    'name' => $element['name'],
-                    'type' => $element['type'],
+                    'name' => $newElement['name'],
+                    'type' => $newElement['type'],
                 ]);
                 $element->page()->associate($page);
                 $element->save();
                 $content = Content::create([
-                    'content' => $element['content']
+                    'content' => $newElement['content']
                 ]);
                 $content->element()->associate($element);
                 $content->save();

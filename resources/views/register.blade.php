@@ -39,6 +39,6 @@
                 <p>{{ $message }}</p>
             @enderror
         </div>
-        <x-buttons.redshift-outline type="submit">Register</x-buttons.redshift-outline>
+        <x-buttons.chimera-outline type="submit">Register</x-buttons.chimera-outline>
     </form>
 </x-layouts.auth>

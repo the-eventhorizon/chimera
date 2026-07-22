@@ -6,7 +6,7 @@
         <span class="ms-3">{{ $page->title }}</span>
     </x-list-item>
     @if($page->children->isNotEmpty())
-        <button type="button" aria-controls="dropdown-{{ $page->slug }}" data-collapse-toggle="{{ $isSidebar ? 'sidebar-' : '' }}dropdown-{{ $page->slug }}" class="arrow rounded-lg px-2 text-redshift-200 hover:text-redshift-100 hover:bg-redshift-200">
+        <button type="button" aria-controls="dropdown-{{ $page->slug }}" data-collapse-toggle="{{ $isSidebar ? 'sidebar-' : '' }}dropdown-{{ $page->slug }}" class="arrow rounded-lg px-2 text-chimera-200 hover:text-chimera-100 hover:bg-chimera-200">
             <x-svgs.outline.arrows.angle-down class="transition-transform transform"/>
         </button>
     @endif

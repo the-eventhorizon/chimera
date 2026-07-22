@@ -1,9 +1,8 @@
 <?php
 
-use App\Redshift\Redshift;
-use Illuminate\Support\Facades\App;
+use App\Chimera\Chimera;
+Chimera::backend();
 
-if (!App::runningInConsole()) {
-    Redshift::backend();
-    Redshift::frontend();
+if (!app()->runningInConsole()) {
+    Chimera::frontend();
 }

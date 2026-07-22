@@ -10,7 +10,7 @@ class Content extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'body', 'element_id'];
+    protected $fillable = ['title', 'body', 'content', 'element_id'];
 
     public function element(): BelongsTo
     {

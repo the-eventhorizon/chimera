@@ -9,7 +9,7 @@ export default {
     theme: {
         extend: {
             colors: {
-                'redshift': {
+                'chimera': {
                     100: '#171717',
                     200: '#e5e5e5',
                     300: '#e3a8c0',

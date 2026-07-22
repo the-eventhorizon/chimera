@@ -26,7 +26,7 @@
                    value="{{ old('version') ?? $theme->version }}" placeholder="e.g. 1.0.0"/>
         </div>
         <div class="mb-4">
-            <x-buttons.redshift-light-outline type="submit">Update</x-buttons.redshift-light-outline>
+            <x-buttons.chimera-light-outline type="submit">Update</x-buttons.chimera-light-outline>
         </div>
     </form>
 </x-layouts.app>

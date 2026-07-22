@@ -25,4 +25,29 @@ class HomeController extends Controller
         }
         abort(403);
     }
+
+    public function media(): View
+    {
+        return view('home');
+    }
+
+    public function logs(): View
+    {
+        return view('home');
+    }
+
+    public function activity(): View
+    {
+        return view('home');
+    }
+
+    public function reports(): View
+    {
+        return view('home');
+    }
+
+    public function help(): View
+    {
+        return view('home');
+    }
 }

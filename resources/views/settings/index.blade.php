@@ -4,8 +4,8 @@
     </x-slot>
     <x-slot:scripts>
         @vite('resources/js/newSettingModal.js')
-    </x-slot:>
-    <h1 class="text-redshift-200">Settings</h1>
+    </x-slot>
+    <h1 class="text-chimera-200">Settings</h1>
     <form action="{{ route('settings.update') }}" method="POST">
         @csrf
         @method('PUT')
@@ -19,12 +19,12 @@
             </div>
         @endforeach
         <div class="mb-4">
-            <x-buttons.redshift-light-outline type="submit">Save</x-buttons.redshift-light-outline>
+            <x-buttons.chimera-light-outline type="submit">Save</x-buttons.chimera-light-outline>
         </div>
     </form>
-    <x-buttons.redshift-light-outline type="button" id="new-setting">
+    <x-buttons.chimera-light-outline type="button" id="new-setting">
         <x-svgs.outline.general.plus class="h-5 w-5 mr-2"/>
         New Setting
-    </x-buttons.redshift-light-outline>
+    </x-buttons.chimera-light-outline>
     <x-modals.new-setting />
 </x-layouts.app>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Page;
+use App\Models\Template;
 use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use App\Models\Theme;
@@ -42,6 +43,21 @@ class ThemeController extends Controller
         File::ensureDirectoryExists($themePath.'/components/layouts');
         File::ensureDirectoryExists($themePath.'/templates');
         File::copy(resource_path('views/Frontend/themes/default/components/layouts/app.blade.php'), $themePath.'/components/layouts/app.blade.php');
+
+        foreach (File::files(resource_path('views/Frontend/themes/default/templates')) as $templateFile) {
+            $filename = $templateFile->getFilename();
+            File::copy($templateFile->getPathname(), $themePath.'/templates/'.$filename);
+
+            Template::firstOrCreate(
+                [
+                    'theme_id' => $theme->id,
+                    'file' => str_replace('.blade.php', '', $filename),
+                ],
+                [
+                    'name' => Str::headline(str_replace('.blade.php', '', $filename)),
+                ]
+            );
+        }
 
         return redirect()->route('themes.index')->with('success', 'Theme created successfully');
     }

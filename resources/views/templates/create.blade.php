@@ -5,7 +5,7 @@
     <form action="{{ route('templates.store') }}" method="POST">
         @csrf
         <div class="mb-4">
-            <label for="name" class="block text-sm font-medium text-redshift-200">Name</label>
+            <label for="name" class="block text-sm font-medium text-chimera-200">Name</label>
             <input type="text" name="name" id="name" class="form-input rounded-md shadow-sm mt-1 block w-full"
                    value="{{ old('name') }}"/>
             @error('name')
@@ -13,7 +13,7 @@
             @enderror
         </div>
         <div class="mb-4">
-            <x-buttons.redshift-light-outline type="submit">Create</x-buttons.redshift-light-outline>
+            <x-buttons.chimera-light-outline type="submit">Create</x-buttons.chimera-light-outline>
         </div>
     </form>
 </x-layouts.app>

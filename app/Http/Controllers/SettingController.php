@@ -10,7 +10,9 @@ class SettingController extends Controller
 {
     public function index()
     {
-        return view('settings.index');
+        $settings = Setting::query()->orderBy('name')->get();
+
+        return view('settings.index', ['settings' => $settings]);
     }
     public function store(Request $request)
     {
@@ -34,7 +36,7 @@ class SettingController extends Controller
             'setting.*.value' => 'nullable',
         ]);
         // update value of all the settings, get names from input name
-        foreach ($attributes['setting'] as $setting) {
+        foreach (($attributes['setting'] ?? []) as $setting) {
             Setting::where('slug', $setting['slug'])->update([
                 'value' => $setting['value']
             ]);

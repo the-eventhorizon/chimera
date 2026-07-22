@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="bg-redshift-100 h-full">
+<html lang="en" class="bg-chimera-100 h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
@@ -10,10 +10,10 @@
 </head>
 <body class="h-full flex justify-center items-center">
 <main class="p-4 h-auto w-1/3">
-    <div class="p-4 bg-redshift-100 mb-4 flex justify-center">
-        <img src="https://cdn.redshift-cms.com/img/logo.png" alt="redshift-logo" class="w-1/2">
+    <div class="p-4 bg-chimera-100 mb-4 flex justify-center">
+        <img src="https://cdn.chimera-cms.com/img/logo.png" alt="chimera-logo" class="w-1/2">
     </div>
-    <div class="p-4 border-2 border-redshift-200 rounded-lg bg-redshift-500">
+    <div class="p-4 border-2 border-chimera-200 rounded-lg bg-chimera-500">
         {{ $slot }}
     </div>
 </main>

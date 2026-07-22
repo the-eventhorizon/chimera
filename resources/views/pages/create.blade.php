@@ -37,25 +37,25 @@
             </select>
         </div>
         <div class="mb-4">
-            <label for="template" class="block text-sm font-medium text-redshift-200">Template</label>
+            <label for="template" class="block text-sm font-medium text-chimera-200">Template</label>
             <select name="template" id="template" class="form-select rounded-md shadow-sm mt-1 block w-full">
                 <option value="">Select a template</option>
                 <option value="_new" @selected(old('template') == '_new')>New Template</option>
                 @foreach($templates as $template)
                     <option
-                        value="{{ $template->id }}" @selected(old('template') == $template)>{{ $template->name }}</option>
+                        value="{{ $template->id }}" @selected((string) old('template') === (string) $template->id)>{{ $template->name }}</option>
                 @endforeach
             </select>
         </div>
         <div id="new-template" class="hidden">
             <div class="mb-4">
-                <label for="name" class="block text-sm font-medium text-redshift-200">Name</label>
+                <label for="name" class="block text-sm font-medium text-chimera-200">Name</label>
                 <input type="text" name="name" id="name" class="form-input rounded-md shadow-sm mt-1 block w-full"
                        value="{{ old('name') }}" disabled="disabled"/>
             </div>
         </div>
         <div class="mb-4">
-            <x-buttons.redshift-light-outline type="submit">Create</x-buttons.redshift-light-outline>
+            <x-buttons.chimera-light-outline type="submit">Create</x-buttons.chimera-light-outline>
         </div>
     </form>
 </x-layouts.app>
